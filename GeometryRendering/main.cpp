@@ -2,8 +2,8 @@
 #include <SDL.h>
 #include <SDL_image.h>
 
-const int SCREEN_WIDTH = 640;
-const int SCREEN_HEIGHT = 480;
+int SCREEN_WIDTH = 640;
+int SCREEN_HEIGHT = 480;
 
 SDL_Window* window = nullptr;
 
@@ -28,8 +28,8 @@ bool Init() {
     }
     else
     {
-        //Create window:              {WINDOW NAME}             {X Pos}                  {Y Pos}            {X Width}     {Y Width}   {Creation Flags: Display Window Upon Creation}
-        window = SDL_CreateWindow("Geometry Rendering", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN);
+        //Create window:              {WINDOW NAME}             {X Pos}                  {Y Pos}            {X Width}     {Y Width}   {Creation Flags: Display Window Upon Creation, Allow Window to be Resized}
+        window = SDL_CreateWindow("Geometry Rendering", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
 
         //If successful, SDL_CreateWindow initializes a SDL_Window, otherwise returns NULL
         if (window == nullptr)
@@ -104,6 +104,14 @@ void handleEvents() {
             */
             if (e.type == SDL_QUIT) {
                 quit = true;
+            }
+            //Checks if the event type is a WINDOWEVENT type
+            else if (e.type == SDL_WINDOWEVENT) {
+                //Checks if the event is specifically of resizing the window
+                if (e.window.event == SDL_WINDOWEVENT_SIZE_CHANGED) {
+                    //SDL_GetWindowSize
+                    SDL_GetWindowSize(window, &SCREEN_WIDTH, &SCREEN_HEIGHT);
+                }
             }
         }
 
